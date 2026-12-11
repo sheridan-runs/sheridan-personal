@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sheridanjamieson.com/sitemap.xml
+Sitemap: https://www.sheridanjamieson.com/sitemap.xml
