@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "sheridanjamieson.com"
+        }
+      ],
+      "destination": "https://www.sheridanjamieson.com/:path",
+      "permanent": true
+    },
+    {
       "source": "/projects.html",
       "destination": "/projects",
       "permanent": true
