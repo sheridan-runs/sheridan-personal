@@ -20,6 +20,11 @@
       "source": "/articles/why-a-vcfo-built-a-debt-dashboard",
       "destination": "/articles/why-its-worth-knowing-what-you-owe",
       "permanent": true
+    },
+    {
+      "source": "/articles/building-ai-apps-gemini-vercel",
+      "destination": "/articles/building-launching-owly-nz-debt-dashboard",
+      "permanent": true
     }
   ],
   "rewrites": [
