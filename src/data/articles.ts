@@ -442,9 +442,9 @@ export const articles: Article[] = [
       <h2 class="text-2xl font-bold text-white mb-6">Debt makes more sense next to what you own</h2>
       <p class="mb-8">Owing $400,000 means something different when there's a house, KiwiSaver and savings behind it. Seeing your debt next to what you own shows whether you're moving forward overall, not just paying things down.</p>
       <h2 class="text-2xl font-bold text-white mb-6">Getting it all in one place</h2>
-      <p class="mb-6">You can do all of this in a spreadsheet. I wanted something simpler for myself, so I built Owly. The idea came from Quashed, which puts all your insurance in one place, and I wanted the same for loans.</p>
+      <p class="mb-6">You can do all of this in a spreadsheet. I wanted something simpler for myself, so I built Owly.</p>
       <p class="mb-6"><a href="https://owly.co.nz" target="_blank" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">Owly</a> is free and doesn't connect to your bank. You type in your loans, investments and assets, and it shows what your debt costs each day, when each loan will be paid off, and what extra repayments would change. It also warns you before a fixed rate ends. About half of the people using it have a mortgage, and Kiwis are tracking tens of millions of dollars in it.</p>
-      <p class="mb-6">Owly is mine, so I'm biased. It also isn't financial advice: if you'd like someone to look at your situation properly, talk to a licensed financial adviser.</p>
+      <p class="mb-6">I built Owly, so keep that in mind. It helps you see your numbers, but it isn't financial advice. If you'd like someone to look at your situation properly, talk to a licensed financial adviser.</p>
       <p class="mb-8">Whatever you use, the first step is the same: write down everything you owe in one place. If you try Owly, I'd love to hear what's missing.</p>
       <p class="mb-6">Ngā mihi,<br />Sheridan</p>
     `
@@ -478,7 +478,7 @@ export const articles: Article[] = [
       <p class="mb-6">AI has brought my vision to life by doing the coding and helping with research and analysis. But the decisions have been mine: what Owly is for, who it's for, and what it leaves out. Keeping it manual entry, with no bank login, was a deliberate choice.</p>
       <p class="mb-6">Real users have been the other big input. I've had a lot of great feedback, from struggles finding their way around to feature requests, and a fair bit of what's changed this year came from that.</p>
       <p class="mb-8">Owen, the owl, started as a sketch of mine. The versions you see in Owly now were made with an AI image tool.</p>
-      <p class="mb-6">If you're thinking about building something with AI, I'm happy to chat. And if you want to see where Owly has got to, I've written about <a href="/articles/why-its-worth-knowing-what-you-owe" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">why it's worth knowing exactly what you owe</a>.</p>
+      <p class="mb-6">If you're thinking about building something with AI, I'm happy to chat. And if you're wondering why I think a tool like this is worth having, I've written about <a href="/articles/why-its-worth-knowing-what-you-owe" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">why it's worth knowing exactly what you owe</a>.</p>
       <p class="mb-6">Ngā mihi,<br />Sheridan</p>
     `
   },
