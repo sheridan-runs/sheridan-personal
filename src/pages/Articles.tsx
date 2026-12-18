@@ -43,7 +43,7 @@ const Articles = () => {
                 id="sortOrder"
                 value={sortOrder}
                 onChange={(e) => setSortOrder(e.target.value as "newest" | "oldest")}
-                className="h-[38px] rounded-md bg-white px-3 text-[15px] font-medium shadow-[inset_0_0_0_1.5px_#172626] cursor-pointer"
+                className="h-[38px] rounded-md bg-raised px-3 text-[15px] font-medium shadow-[inset_0_0_0_1.5px_rgb(var(--c-ink))] cursor-pointer"
               >
                 <option value="newest">Newest first</option>
                 <option value="oldest">Oldest first</option>
@@ -60,7 +60,7 @@ const Articles = () => {
                 >
                   <span className={`w-2.5 h-2.5 rounded-[2px] mt-[9px] ${themeMark[articleTheme(a)]}`} aria-hidden="true" />
                   <span className="min-w-0 grid gap-1">
-                    <span className="font-serif font-semibold text-[clamp(20px,2.2vw,24px)] leading-snug underline decoration-[#b9c4c2] group-hover:decoration-ink underline-offset-4">
+                    <span className="font-serif font-semibold text-[clamp(20px,2.2vw,24px)] leading-snug underline decoration-rule-strong group-hover:decoration-ink underline-offset-4">
                       {a.title}
                     </span>
                     <span className="text-[15px] text-ink-soft max-w-[52em]">{a.description}</span>

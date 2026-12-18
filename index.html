@@ -8,7 +8,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101818" media="(prefers-color-scheme: dark)">
+    <style>
+      /* Page colours before the app loads, so dark-mode readers never see a white flash.
+         The fallback content below uses inline colours, so dark mode overrides them here. */
+      body { background-color: #ffffff; color: #172626; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #101818; color: #e8efed; }
+        #root a, #root h1, #root h2, #root p:first-child { color: #e8efed !important; }
+        #root p, #root ul { color: #a9b9b6 !important; }
+      }
+    </style>
     <title>Sheridan Jamieson | Making money make sense</title>
     <meta name="description" content="vCFO, running coach and founder of Owly. I help people and organisations get their numbers straight, then make good decisions with them.">
     <meta property="og:type" content="website">
@@ -47,7 +59,7 @@
     }
     </script>
   </head>
-  <body style="background-color: #ffffff; margin: 0; color: #172626;">
+  <body style="margin: 0;">
     <div id="root">
       <div style="font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; padding: 40px 16px; max-width: 680px; margin: 0 auto;">
         <p style="font-family: Georgia, serif; font-weight: 600; font-size: 20px; margin: 0 0 48px;">Sheridan Jamieson</p>
