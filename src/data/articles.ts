@@ -318,221 +318,103 @@ export const articles: Article[] = [
   // --- ARTICLE 4: 18:38 RACE EXPERIENCE ---
   {
     slug: "18-38-parkrun-pb-interactive-race-experience",
-    title: "I turned my parkrun PB into an interactive experience",
-    seoTitle: "18:38 — Turning Race Data into an Interactive Story | Sheridan Jamieson",
-    description: "What does a personal best actually feel like from the inside? I built an immersive scroll experience from real GPS and heart rate data to find out.",
+    title: "18:38 at parkrun, one kilometre at a time",
+    seoTitle: "18:38 at parkrun, One Kilometre at a Time | Sheridan Jamieson",
+    description: "On 27 February 2026 I ran 18:38 at Palmerston North parkrun. This is what the race felt like, kilometre by kilometre, and why I think going back through a race helps runners learn.",
     publishDate: "2026-03-07",
     ogImage: "https://5k.runwith.club/og-image.png",
     category: "Running & Training",
     content: `
-      <p class="text-xl text-slate-300 leading-relaxed mb-8">
-        On 27 February 2026, I ran 18:38 at Palmerston North parkrun. A personal best by 32 seconds. But the number alone doesn't tell you what it felt like — the way the first kilometre locked in before I'd consciously decided anything, the image that surfaced at 4km, the way the final split mirrored the first exactly. I wanted to capture that.
-      </p>
+      <p class="mb-6">Kia ora,</p>
+
+      <p class="text-xl text-slate-300 leading-relaxed mb-8">On 27 February 2026 I ran 18:38 at Palmerston North parkrun, a PB by 32 seconds. The time is what Strava shows. It doesn't show what the race felt like, so I built a page that tries to: <a href="https://5k.runwith.club" target="_blank" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">5k.runwith.club</a>.</p>
 
       <hr class="border-slate-800 my-8" />
 
-      <p class="mb-6">
-        This race was the product of a few years of deliberate training — if you want the full story, I wrote about the <a href="/articles/from-jogger-to-athlete-training-journey" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">journey from jogger to athlete</a> that led here.
-      </p>
+      <p class="mb-8">This race came out of a few years of steady training. I wrote about that in <a href="/articles/from-jogger-to-athlete-training-journey" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">from jogger to athlete</a>.</p>
 
-      <p class="mb-6">
-        Numbers on Strava are a record of what happened. They're not the story. After the race I had a FIT file full of 1,119 heart rate data points and a GPS track of the exact route. I started wondering: what if you could <em>scroll through</em> a race the way you'd scroll through a story?
-      </p>
-      <p class="mb-8">
-        The result is <a href="https://5k.runwith.club" target="_blank" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">5k.runwith.club</a> — a single-page experience built from real race data. Here's what went into it and why I think this format matters for running coaches.
-      </p>
+      <h2 class="text-2xl font-bold text-white mb-6">Five kilometres, five chapters</h2>
 
-      <h2 class="text-2xl font-bold text-white mb-6">The Data Layer</h2>
-      <p class="mb-6">
-        The FIT file from my Garmin Forerunner contains more than most people realise. Every second: heart rate, GPS coordinates, cadence, distance. I extracted the raw data and used it to drive everything visual on the page — the HR wave, the GPS route coloured by effort zone, the per-kilometre split cards, the live BPM counter that tracks scroll position.
-      </p>
-      <p class="mb-8">
-        At rest, that data is a spreadsheet. Presented with scroll-driven animation and a real heartbeat audio track, it becomes something closer to re-living the thing.
-      </p>
+      <p class="mb-6">The page takes you through the race one kilometre at a time, using the heart rate and GPS data from my Garmin. As you scroll, the route fills in, coloured by effort, and a heartbeat plays at the rate my heart was actually going.</p>
 
-      <h2 class="text-2xl font-bold text-white mb-6">The Story Layer</h2>
-      <p class="mb-6">
-        Data without narrative is just noise. The structural insight from the race — that my first and last kilometre were both 3:37, a perfect symmetry — only means something when you understand what the middle kilometres felt like. The experience is built in five chapters, one per kilometre, each anchored to something specific that was happening in the race.
-      </p>
-      <p class="mb-6">
-        The fourth kilometre section is the one I'm most proud of. The week before, I'd paced my wife Lydia through her own parkrun. At 4km I told her I was letting her go. She told me, <em>"I don't have anything else."</em> Then she dug deeper than she thought she could and finished strong. A week later, at the same point in my own race, that image surfaced. I used it.
-      </p>
-      <p class="mb-8">
-        That's not in any Garmin metric. But it's real, and it matters. The experience tries to hold both things at once: the objective data and the subjective truth.
-      </p>
+      <p class="mb-8">My first kilometre was 3:37. I hadn't really decided on a pace, it just settled there. My last kilometre was 3:37 too. I didn't plan that, but I like what it says about how the middle of the race held together.</p>
 
-      <h2 class="text-2xl font-bold text-white mb-6">The Technical Side</h2>
-      <p class="mb-6">
-        The whole thing is a single HTML file — no framework, no build step, no backend. The GPS route is rendered on a Canvas element, coloured segment by segment by heart rate. The heartbeat audio is generated by the Web Audio API using oscillators rather than a sound file, so the BPM actually changes as you scroll through the race. The scroll reveal animations are driven by IntersectionObserver.
-      </p>
+      <h2 class="text-2xl font-bold text-white mb-6">The 4km mark</h2>
 
-      <div class="my-6 bg-slate-900/50 border-l-4 border-emerald-500 p-6 rounded-r-xl">
-        <span class="text-xs font-bold text-emerald-500 tracking-widest uppercase mb-2 block">The Stack</span>
-        <ul class="space-y-1 text-slate-300 text-sm">
-          <li>→ <strong>FIT file parsing</strong> — Python to extract HR + GPS data</li>
-          <li>→ <strong>Canvas API</strong> — GPS route rendered and coloured by HR zone</li>
-          <li>→ <strong>Web Audio API</strong> — synthetic lub-DUB heartbeat, BPM tied to scroll</li>
-          <li>→ <strong>IntersectionObserver</strong> — scroll reveals, no scroll-jacking</li>
-          <li>→ <strong>Vercel + GitHub</strong> — deployed in under a minute</li>
-        </ul>
-      </div>
+      <p class="mb-6">The week before, I paced Lydia through her parkrun. At 4km I told her I was letting her go, and she said <em>"I don't have anything else."</em> Then she found more and finished strong.</p>
 
-      <p class="mb-8">
-        Total build time across several sessions: about two hours (with a lot of help from Claude). Cost: $0 (Vercel free tier, existing domain).
-      </p>
+      <p class="mb-8">A week later, at the same point in my own race, I thought of that. It got me through the hardest kilometre. You won't find it in any Garmin metric, but it was a big part of the run.</p>
 
-      <h2 class="text-2xl font-bold text-white mb-6">Why This Matters for Coaching</h2>
-      <p class="mb-6">
-        The experience at <a href="https://5k.runwith.club" target="_blank" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">5k.runwith.club</a> is a proof of concept for something I think has real value in coaching: <strong>the race recap as a teaching tool</strong>.
-      </p>
-      <p class="mb-6">
-        Most post-race analysis happens in Garmin or Strava — functional tools, but passive ones. You look at the data; the data doesn't speak back. Used carefully and in the right context, an immersive format forces you to sit with each kilometre, to connect the number on the screen to the feeling in your legs. That connection is where learning happens.
-      </p>
-      <p class="mb-8">
-        The format is also shareable in a way a Garmin screenshot isn't. When you send someone a link and they can hear your heart beating and scroll through your race, it creates a very different kind of engagement than a split table.
-      </p>
+      <h2 class="text-2xl font-bold text-white mb-6">Why I think it matters for coaching</h2>
 
-      <h2 class="text-2xl font-bold text-white mb-6">What's Next</h2>
-      <p class="mb-6">
-        I'm wondering whether this kind of experience could be automated for <a href="https://runwith.club" target="_blank" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">Run With</a> athletes — upload your FIT file, get back a personalised race story. The <a href="/articles/building-a-coaching-platform-airtable-zapier-strava" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">coaching platform I built</a> already tracks what athletes do each week; a personalised race recap would be a genuinely differentiated deliverable on top of that.
-      </p>
-      <p class="mb-6">
-        For now, go have a scroll through the experience. Turn the sound on. See if it doesn't feel a little bit like being there.
-      </p>
+      <p class="mb-8">Most of us look back at a race in Garmin or Strava. That's useful, but it's mostly a table of numbers. Going back through a race kilometre by kilometre makes you connect each split to how your legs felt at the time, and that's where the learning is. I've written more about <a href="/articles/building-a-coaching-platform-airtable-zapier-strava" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">how I run my coaching</a>.</p>
 
-      <div class="bg-slate-800 p-6 rounded-xl border-l-4 border-[#e8341a] my-8">
-        <h4 class="text-white font-bold mb-2">Experience the race</h4>
-        <p class="text-slate-400 mb-4">Real GPS. Real heart rate. Real story. Best with sound on.</p>
-        <a href="https://5k.runwith.club" target="_blank" class="text-[#e8341a] hover:text-white font-medium transition-colors">Open 5k.runwith.club →</a>
-      </div>
+      <p class="mb-6">Have a scroll through <a href="https://5k.runwith.club" target="_blank" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">the race</a>. Turn the sound on.</p>
+
+      <p class="mb-6">Sheridan</p>
     `
   },
 
   // --- ARTICLE 5: RWRC COACHING PLATFORM ---
   {
     slug: "building-a-coaching-platform-airtable-zapier-strava",
-    title: "I built a real coaching platform for $0 (almost)",
-    seoTitle: "Building a Running Coaching Platform with Airtable, Zapier & Strava | Sheridan Jamieson",
-    description: "How I replaced a Google Sheet and a shared PDF with a real athlete management platform using Airtable, Zapier, Strava, and a custom dashboard built with Claude.",
+    title: "I built a coaching platform for almost nothing. Then Strava changed the rules.",
+    seoTitle: "Running a Coaching Platform After Strava's Club Data Change | Sheridan Jamieson",
+    description: "How I run Run With Run Club on Airtable and a custom dashboard, what broke when Strava cut off club data in September 2026, and why I'm happy running it by hand for now.",
     publishDate: "2026-03-18",
     category: "Software",
     content: `
-      <p class="text-xl text-slate-300 leading-relaxed mb-8">
-        Run With Run Club now has five athletes. It's not a huge number but it's enough that I can now see where processes and systems will start to break down as the number grows. I realised it was time to stop patching the system and build something proper.
-      </p>
+      <p class="mb-6">Kia ora,</p>
+
+      <p class="text-xl text-slate-300 leading-relaxed mb-8">In March I built a proper system to run Run With Run Club. Six months later Strava switched off the data it relied on. Boo. This is what I built, what broke, and how it's running now.</p>
 
       <hr class="border-slate-800 my-8" />
 
-      <p class="mb-6">
-        In the early days of coaching, the workflow was simple enough. Each athlete got a weekly training plan sent as a WhatsApp screenshot. They'd message back with how it went. I'd log their feedback in a Google Sheet and use that to plan the following week. It worked fine at one or two athletes.
-      </p>
-      <p class="mb-6">
-        At five, I was starting to feel the friction. Five tabs in a spreadsheet. Five separate WhatsApp conversations to cross-reference. No way to see at a glance how the week was tracking across the group. Manually typing in activity data from messages rather than having it flow in automatically.
-      </p>
-      <p class="mb-8">
-        The system was <em>working</em> but I could see phase two coming. More athletes means the admin compounds fast, and more importantly, the athlete experience suffers when you're spending energy on process rather than coaching. So I spent an afternoon with Claude and built something that actually scales.
-      </p>
+      <h2 class="text-2xl font-bold text-white mb-6">Where it started</h2>
+
+      <p class="mb-6">When I started coaching, each athlete got their weekly plan as a WhatsApp screenshot. They'd message back with how it went, and I'd log it in a Google Sheet. That worked fine for one or two people.</p>
+
+      <p class="mb-8">At five athletes it was getting clunky. Five tabs, five WhatsApp threads, and no quick way to see how the week was going across the group. So I <a href="/articles/building-ai-apps-gemini-vercel" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">spent an afternoon with Claude</a> and built something that could grow with the club.</p>
 
       <h2 class="text-2xl font-bold text-white mb-6">What I built</h2>
-      <p class="mb-6">The system has three parts that work together. I used the same <a href="/articles/building-ai-apps-gemini-vercel" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">AI-first build workflow</a> I've applied across all my projects — if you want the method itself, that article lays it out step by step.</p>
 
-      <div class="grid gap-4 mb-10 not-prose">
-        <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
-          <strong class="text-emerald-400 block text-lg mb-2">Airtable - where the data lives</strong>
-          <p class="text-slate-400 text-sm">Three linked tables: Athletes, Sessions (the plan I write each week), and Activities (what athletes actually do). Instead of five spreadsheet tabs, it's one database I can filter any way I want.</p>
-        </div>
-        <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
-          <strong class="text-emerald-400 block text-lg mb-2">Zapier - the connection</strong>
-          <p class="text-slate-400 text-sm">An automation watches my Strava club and does two things when an athlete logs a run: sends me a notification and writes the activity data to Airtable. Every run lands in the database within minutes, without me doing anything.</p>
-        </div>
-        <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
-          <strong class="text-emerald-400 block text-lg mb-2">A custom coach dashboard - the view</strong>
-          <p class="text-slate-400 text-sm">A password-protected page on my website, built with Claude, that pulls live data from Airtable and shows me every athlete's week in one place.</p>
-        </div>
-      </div>
+      <ul class="list-disc pl-6 space-y-2 mb-8">
+        <li><strong>Airtable</strong> holds everything: athletes, the sessions I plan each week, and the runs they actually do.</li>
+        <li><strong>A coach dashboard</strong> on the Run With site shows every athlete's week on one page, with what I planned next to what they did.</li>
+        <li><strong>Zapier</strong> watched our Strava club and dropped each new run into Airtable within minutes.</li>
+      </ul>
 
-      <h2 class="text-2xl font-bold text-white mb-6">The athlete experience</h2>
-      <p class="mb-6">
-        The thing I'm most pleased about is that from an athlete's perspective, almost nothing has changed. They still get their plan via WhatsApp. They still message me with feedback. They still log their runs on Strava. The system change is entirely on my side.
-      </p>
-      <p class="mb-6">
-        There are two visible improvements for athletes. The first is the welcome experience. New athletes used to get a PDF. Now they get a personalised link that opens a proper branded page covering how we work together, the coaching philosophy, and what to expect. Small thing, but it sets a more intentional tone from day dot.
-      </p>
-      <p class="mb-8">
-        The second is the weekly plan itself. They still receive it as a WhatsApp screenshot, but instead of a green-tinted spreadsheet, it's now a clean, dark-themed table in the Run With brand. Same information, much better presentation. The <a href="/articles/case-study-run-with-run-club-brand" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">brand system</a> was designed specifically to work in this kind of context.
-      </p>
+      <p class="mb-8">For athletes, almost nothing changed. They still get their plan on WhatsApp and still log runs on Strava. The welcome pack went from a PDF to a proper page, and the weekly plan got a <a href="/articles/case-study-run-with-run-club-brand" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">cleaner look</a>. Everything else was on my side.</p>
 
-      <h2 class="text-2xl font-bold text-white mb-6">What the dashboard actually shows me</h2>
-      <p class="mb-6">
-        For each athlete, each week, I can see the session I prescribed alongside what they actually did. Distance, time, pace. If they moved their Sunday long run to Saturday (which happens constantly, and is the whole point of flexible coaching), the system figures that out and displays it against the right session.
-      </p>
-      <p class="mb-6">
-        Beneath the objective numbers is their feedback, pulled in manually and displayed in italics. So a session row might show: planned 18km long run, actual 18.09km in 101 minutes at 5:33/km, followed by their note: <em>"Felt good. Pick-up at the end was difficult but manageable. Fuelling worked well."</em>
-      </p>
-      <p class="mb-8">
-        At the top of each athlete's section is a four-week compliance percentage — what portion of their prescribed sessions they've completed over the last month. And if it's mid-week and an athlete hasn't logged anything yet, a small flag appears on their header. It's a nudge to check in. Silence sometimes means something's going on.
-      </p>
+      <h2 class="text-2xl font-bold text-white mb-6">What it was good at</h2>
 
-      <h2 class="text-2xl font-bold text-white mb-6">The honest bits</h2>
-      <p class="mb-6">Not everything went smoothly.</p>
+      <p class="mb-6">On a Thursday morning I could open the dashboard and see who'd had a great week, who'd gone quiet and who'd moved their long run to Saturday. It showed a four-week completion rate for each athlete and flagged anyone who hadn't logged a run by mid-week. That's the stuff that makes coaching better, not just tidier.</p>
 
-      <div class="space-y-6 mb-10">
-        <div class="bg-slate-800/30 p-5 rounded-xl border border-slate-700">
-          <strong class="text-white block mb-2">New Zealand timezone.</strong>
-          <p class="text-slate-400 text-sm">Runs were showing up in the wrong week. A run logged on Monday morning in NZ was appearing as the previous Sunday. Turned out to be a single line of code that was converting local time to UTC, which in NZ shifts the date back by a day. Claude eventually tracked it down after a few debugging sessions.</p>
-        </div>
-        <div class="bg-slate-800/30 p-5 rounded-xl border border-slate-700">
-          <strong class="text-white block mb-2">Flexible day matching.</strong>
-          <p class="text-slate-400 text-sm">My coaching philosophy is that training should fit around real life, athletes swap days all the time, and that's fine. The original logic assumed a run on Tuesday matched the Tuesday session. It doesn't, if the athlete moved their Wednesday session to Tuesday. We rebuilt the matching to look at the whole week and prioritise the explicitly linked session, with day matching as a fallback.</p>
-        </div>
-        <div class="bg-slate-800/30 p-5 rounded-xl border border-slate-700">
-          <strong class="text-white block mb-2">Auto-linking athletes.</strong>
-          <p class="text-slate-400 text-sm">Strava only gives Zapier a first name and last initial, no unique ID. So when a run lands in Airtable, I still need to manually link it to the correct athlete record. Takes a few seconds. At five athletes it's fine. At twenty-five, I may need to solve it differently.</p>
-        </div>
-      </div>
+      <p class="mb-8">It wasn't all smooth. Runs showed up in the wrong week because of a time zone bug that shifted NZ dates back a day. Matching runs to sessions had to be rebuilt, because athletes swap days all the time and that's fine. And Strava only passed on a first name and last initial, so I still linked each run to the right athlete by hand.</p>
 
-      <h2 class="text-2xl font-bold text-white mb-6">What it cost</h2>
+      <h2 class="text-2xl font-bold text-white mb-6">What changed in September</h2>
 
-      <div class="grid gap-4 mb-10 not-prose">
-        <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 flex items-center justify-between">
-          <strong class="text-white">Airtable:</strong>
-          <span class="text-emerald-400 font-mono">Free (for now)</span>
-        </div>
-        <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 flex items-center justify-between">
-          <strong class="text-white">Zapier Starter:</strong>
-          <span class="text-emerald-400 font-mono">~NZ$50/month</span>
-        </div>
-        <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 flex items-center justify-between">
-          <strong class="text-white">Vercel (dashboard hosting):</strong>
-          <span class="text-emerald-400 font-mono">Free</span>
-        </div>
-        <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 flex items-center justify-between">
-          <strong class="text-white">Claude (the builder):</strong>
-          <span class="text-emerald-400 font-mono">Existing subscription</span>
-        </div>
-      </div>
+      <p class="mb-6">On 1 September 2026 Strava removed club activity data from its developer tools. The Zapier trigger that fed my dashboard stopped overnight. No new runs flowed in, and the automatic matching had nothing to match.</p>
 
-      <p class="mb-8">
-        The Zapier upgrade is the only new cost. Everything else runs on free tiers or tools I was already using. The dashboard itself was built entirely through conversation with Claude. No developer, no agency, no line items for build time.
-      </p>
+      <p class="mb-6">Rightly or wrongly, I didn't rush to rebuild it. Now I mark each session myself as completed, partial or skipped, using what athletes tell me on WhatsApp and what I can see on Strava. With five athletes it takes a few minutes a week.</p>
 
-      <h2 class="text-2xl font-bold text-white mb-6">Why now, at five athletes</h2>
-      <p class="mb-6">
-        The honest answer is that five athletes probably didn't require this. I could have kept going with the spreadsheet for a while longer. But there's a version of Run With Run Club that serves twenty-five athletes well, and that version needs better systems and smoother processes. Building it now, while the stakes are low and the complexity is manageable, means the system is proven before it needs to carry real weight.
-      </p>
-      <p class="mb-8">
-        It also just makes the coaching better right now. When I open the dashboard on a Thursday morning and can see at a glance that three athletes have had great weeks, one has gone quiet, and one moved their long run to Saturday, I can respond to what's actually happening rather than trying to reconstruct it from five separate WhatsApp threads.
-      </p>
+      <p class="mb-8">In some ways it's easier than before, because I was still matching runs up by hand anyway. The trade-off is data quality. Time and distance don't pull through automatically and it takes more time to enter these details by hand. In my case, I decided close enough was good enough. No need to sweat the details.</p>
 
-      <div class="bg-[#D4FF00] p-8 rounded-2xl text-center my-12 transform hover:scale-[1.01] transition-transform duration-300 shadow-xl shadow-emerald-900/20">
-        <h3 class="text-black font-bold text-2xl mb-4">Interested in structured coaching?</h3>
-        <p class="text-black/80 text-lg mb-6 max-w-lg mx-auto">
-          Run With Run Club provides adaptive training plans managed through WhatsApp, now backed by a system that actually keeps track of everything.
-        </p>
-        <a href="https://runwith.club" target="_blank" class="inline-block bg-black text-white font-bold px-8 py-4 rounded-full hover:bg-slate-800 transition-colors">
-          Start your journey at Run With Run Club ↗
-        </a>
-      </div>
+      <h2 class="text-2xl font-bold text-white mb-6">What I've learned</h2>
+
+      <ul class="list-disc pl-6 space-y-2 mb-8">
+        <li><strong>Don't build the core on someone else's free data.</strong> The parts I own, Airtable and the dashboard, kept working. The part I borrowed from Strava didn't.</li>
+        <li><strong>A manual step isn't a failure at this size.</strong> It means I read every athlete's week properly.</li>
+        <li><strong>The automation was nice, the coaching is the product.</strong> Athletes didn't notice anything change.</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-white mb-6">Where I've landed</h2>
+
+      <p class="mb-8">For now I'm happy with how it runs. Getting each athlete to connect their own Strava account isn't really an option for me, so I'm not chasing a rebuild. As long as the quality of coaching remains high and the database isn't a nuisance, I'm happy to continue as I am.</p>
+
+      <p class="mb-6">If you want a plan that fits around real life, have a look at <a href="https://runwith.club" target="_blank" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">Run With Run Club</a>.</p>
+
+      <p class="mb-6">Sheridan</p>
     `
   },
 
@@ -744,66 +626,36 @@ export const articles: Article[] = [
     slug: "civic-case-for-mass-participation-running-events",
     title: "The civic case for mass-participation running events",
     seoTitle: "The Civic Case for Running Events | Sheridan Jamieson",
-    description: "Why city councils should stop seeing road closures as a cost, and start seeing them as preventative health infrastructure.",
+    description: "On a council budget, closing roads for a running event looks like a cost. The numbers say it pays back in health and in visitor spending.",
     publishDate: "2026-05-07",
     category: "Strategy",
     content: `
-      <p class="text-xl text-slate-300 leading-relaxed mb-8">
-        I was listening to a running podcast recently where the host mentioned a conversation with Australian marathon legend Robert de Castella after the Adelaide Marathon. They were discussing a common, complex challenge for mass-participation events: the logistics and costs of road closures.
-      </p>
+      <p class="mb-6">Kia ora,</p>
+
+      <p class="text-xl text-slate-300 leading-relaxed mb-8">On a council spreadsheet, closing roads for a marathon is a cost. There's traffic management, staff time and a pile of complaints. The savings from a healthier, more active city don't show up in that year's budget, so they're easy to miss.</p>
 
       <hr class="border-slate-800 my-8" />
 
-      <p class="mb-8">
-        Deeks made a compelling point. He noted that running events are incredibly effective, scalable public health interventions, and finding ways for cities to support them is a net positive for everyone.
-      </p>
+      <p class="mb-8">I work with <a href="/articles/why-a-vcfo-built-a-debt-dashboard" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">budgets for a living</a>, so this one caught my attention. On a recent episode of For the Kudos, the host was talking about road closures after the Adelaide Marathon. His view was that running events are one of the most effective public health tools a city has, and that they scale.</p>
 
-      <p class="mb-6">
-        It highlighted a really tricky balancing act for civic leaders. City councils have to manage tight budgets, field complaints about traffic disruptions, and cover the immediate, tangible costs of traffic management. On a spreadsheet, closing a road for a marathon looks like an immediate expense. The long-term financial savings of a healthier, more active population are much harder to quantify in an annual budget.
-      </p>
-      <p class="mb-6">
-        But that data <em>does</em> exist. It just tends to be buried deep inside 200-page World Health Organization reports or academic medical journals.
-      </p>
-      <p class="mb-8">
-        I thought it might be useful to pull this data out of the PDFs and put it into a format that’s easy to read, share, and reference. So, I spent some time collating research from the <em>Journal of the American College of Cardiology</em>, <em>Sport New Zealand</em>, and regional economic impact reports into a single-page brief: <strong><a href="https://thecaseforrunning.com" target="_blank" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">The Case For Running</a></strong>.
-      </p>
+      <h2 class="text-2xl font-bold text-white mb-6">The numbers are out there</h2>
 
-      <h2 class="text-2xl font-bold text-white mb-6">The Data</h2>
-      <p class="mb-6">When you look at the numbers, they tell a highly compelling story across two areas that matter deeply to civic planning:</p>
+      <p class="mb-6">The data exists. It's just buried in long health reports and medical journals. So I pulled it into one page that's easy to read and share: <a href="https://thecaseforrunning.com" target="_blank" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">The Case For Running</a>.</p>
 
-      <div class="grid gap-4 mb-10 not-prose">
-        <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
-          <strong class="text-emerald-400 block text-lg mb-2">1. Preventative Health Economics</strong>
-          <p class="text-slate-400 text-sm mb-3">Physical inactivity accounts for roughly 4.5% of direct national healthcare expenditures. However, research shows that for every $1 a community invests in active recreation infrastructure, there is a $2.12 social and economic return.</p>
-          <p class="text-slate-400 text-sm">Consistent runners have a 45% lower risk of heart disease and live, on average, three years longer. Helping transition citizens from the couch to a starting line is a highly effective form of preventative healthcare.</p>
-        </div>
-        <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
-          <strong class="text-emerald-400 block text-lg mb-2">2. The Visitor Economy</strong>
-          <p class="text-slate-400 text-sm mb-3">Beyond health, these events are significant economic drivers. The 2025 Gold Coast Marathon, for example, generated $65.6 million in direct economic impact over a single weekend.</p>
-          <p class="text-slate-400 text-sm">Thanks to the "multiplier effect," every runner on the course brings almost two non-running supporters who spend money in local hotels, cafes, and retail precincts.</p>
-        </div>
-      </div>
+      <ul class="list-disc pl-6 space-y-2 mb-8">
+        <li><strong>Return on investment:</strong> every $1 put into active recreation returns $2.12 in social and economic value (Sport New Zealand, 2019).</li>
+        <li><strong>The cost of inactivity:</strong> physical inactivity accounts for about 4.5% of direct healthcare spending (British Journal of Sports Medicine, 2017).</li>
+        <li><strong>Health:</strong> regular runners have a 45% lower risk of dying from heart disease, and live about three years longer (Journal of the American College of Cardiology, 2014).</li>
+        <li><strong>Visitors:</strong> the 2025 Gold Coast Marathon brought in $65.6 million in direct economic impact, with 39,000 runners bringing more than 76,500 visitors to the city.</li>
+      </ul>
 
-      <h2 class="text-2xl font-bold text-white mb-6">The Civic Partnership</h2>
-      <p class="mb-6">
-        Civic leaders, city councils, and event organisers ultimately share the exact same goal: vibrant, healthy, and economically strong communities.
-      </p>
-      <p class="mb-6">
-        I put this site together to act as a free, objective resource to help facilitate those partnerships. Whether you are advocating for a local Parkrun, directing a city marathon, or sitting on a council looking for data to justify supporting a local fitness initiative, the link is there to be used.
-      </p>
-      <p class="mb-8 text-sm text-slate-400 italic">
-        (Note: If you're curious about how I'm building these standalone tools, you can read about my <a href="/articles/building-ai-apps-gemini-vercel" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">AI-first development workflow</a> or my recent piece on <a href="/articles/why-a-vcfo-built-a-debt-dashboard" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">why I built a personal debt dashboard</a> to solve a similar lack of data visibility).
-      </p>
+      <h2 class="text-2xl font-bold text-white mb-6">A different way to read the budget line</h2>
 
-      <div class="bg-[#D4FF00] p-8 rounded-2xl text-center my-12 transform hover:scale-[1.01] transition-transform duration-300 shadow-xl shadow-emerald-900/20">
-        <h3 class="text-black font-bold text-2xl mb-4">Temporarily closing roads for a run isn't just a disruption to traffic...</h3>
-        <p class="text-black/80 text-lg mb-6 max-w-lg mx-auto">
-          ...it's a temporary transformation of public space into a community health clinic.
-        </p>
-        <a href="https://thecaseforrunning.com" target="_blank" class="inline-block bg-black text-white font-bold px-8 py-4 rounded-full hover:bg-slate-800 transition-colors">
-          Read The Case For Running ↗
-        </a>
-      </div>
+      <p class="mb-6">Seen that way, a road closure for a run is less a cost and more an investment. It pays back in healthier people and in visitors filling local cafés, motels and shops.</p>
+
+      <p class="mb-8">Councils, event organisers and runners all want the same thing: healthy, busy, thriving towns. Whether you're pushing for a local parkrun, running a city marathon or sitting on a council and need the numbers, <a href="https://thecaseforrunning.com" target="_blank" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">The Case For Running</a> is free to use.</p>
+
+      <p class="mb-6">Sheridan</p>
     `
   }
 ];
