@@ -34,7 +34,7 @@ export const themeLabel: Record<Theme, string> = {
 // then the article's category.
 const slugTheme: Record<string, Theme> = {
   'building-launching-owly-nz-debt-dashboard': 'money',
-  'why-a-vcfo-built-a-debt-dashboard': 'money',
+  'why-its-worth-knowing-what-you-owe': 'money',
   'building-a-coaching-platform-airtable-zapier-strava': 'run',
   'case-study-run-with-run-club-brand': 'run',
   'civic-case-for-mass-participation-running-events': 'run',

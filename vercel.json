@@ -15,6 +15,11 @@
       "source": "/projects.html",
       "destination": "/projects",
       "permanent": true
+    },
+    {
+      "source": "/articles/why-a-vcfo-built-a-debt-dashboard",
+      "destination": "/articles/why-its-worth-knowing-what-you-owe",
+      "permanent": true
     }
   ],
   "rewrites": [

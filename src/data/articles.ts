@@ -418,208 +418,69 @@ export const articles: Article[] = [
     `
   },
 
-  // --- ARTICLE 6: BUILDING AND LAUNCHING OWLY ---
+  // --- ARTICLE 7: WHY IT'S WORTH KNOWING WHAT YOU OWE (replaces the April vCFO article) ---
   {
-    slug: "building-launching-owly-nz-debt-dashboard",
-    title: "I built and launched a SaaS product in two weeks using AI",
-    seoTitle: "Building Owly: A SaaS Launch Story Using AI | Sheridan Jamieson",
-    description: "The honest story of how I built and launched Owly — a debt dashboard for New Zealanders — in two weeks using Claude, Lovable, and Claude Code.",
-    publishDate: "2026-04-13",
-    category: "Software",
-    content: `
-    <p class="text-xl text-slate-300 leading-relaxed mb-8">
-      Most "I built X with AI" posts skip the messy bits. This one won't.
-    </p>
-
-    <p class="mb-6">
-      <a href="https://owly.co.nz" target="_blank" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">Owly</a> is a debt management dashboard for New Zealanders. It helps people see all their borrowing in one place — mortgages, credit cards, car loans, hire purchase, student loans — and build a strategy to pay it off faster. It launched twelve days after I first had the idea.
-    </p>
-
-    <hr class="border-slate-800 my-8" />
-
-    <h2 class="text-2xl font-bold text-white mb-6">The idea</h2>
-    <p class="mb-6">
-      It started with a simple observation. Most Kiwis have no single place to see what they collectively owe. A mortgage with one bank, a car loan with another, a credit card they've half-forgotten about, a hire purchase on something they bought three years ago. The banks only show you their own debt. There's no portfolio view.
-    </p>
-    <p class="mb-6">
-      Quashed solved this problem for insurance — you upload your documents, it reads the key details, and suddenly you can see everything in one place. I thought the same approach could work for loans.
-    </p>
-    <p class="mb-8">
-      The name came quickly. Owly. A wise owl who knows what you owe. The tagline wrote itself: "Know what you owe." I bought owly.co.nz within an hour of having the idea. Owen — the hand-drawn owl mascot I sketched myself — came a few days later.
-    </p>
-
-    <h2 class="text-2xl font-bold text-white mb-6">The tools</h2>
-    <p class="mb-6">
-      I want to be transparent about how this was built because the honest version is more useful than the polished version. If you want the simpler version of this workflow — the zero-to-one method I use for every build — I wrote it up in <a href="/articles/building-ai-apps-gemini-vercel" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">How I build apps using Gemini, GitHub & Vercel</a>. Owly is what happens when you apply that method to something more complex.
-    </p>
-
-    <div class="grid gap-4 mb-10 not-prose">
-      <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
-        <strong class="text-emerald-400 block text-lg mb-2">Claude — the thinking partner</strong>
-        <p class="text-slate-400 text-sm">My primary collaborator throughout. Not just for code — for product decisions, naming, copywriting, business model, SEO strategy, and working through edge cases I hadn't considered. The brief for Lovable, the Supabase schema, the repayment strategy logic, the email templates — all of it started as a conversation.</p>
-      </div>
-      <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
-        <strong class="text-emerald-400 block text-lg mb-2">Lovable — the initial UI</strong>
-        <p class="text-slate-400 text-sm">Genuinely impressive for getting from zero to something that looks real, fast. But it has a significant lock-in problem — once you enable Lovable Cloud, you can't disconnect it. I hit this wall early and had to eject entirely, connecting the codebase directly to my own Supabase project and deploying via Vercel. Worth knowing before you start.</p>
-      </div>
-      <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
-        <strong class="text-emerald-400 block text-lg mb-2">Claude Code — the builder</strong>
-        <p class="text-slate-400 text-sm">Handled everything after the Lovable ejection. All the complex logic — the repayment simulation engine, the interest-only loan calculations, the email alert system, the shared dashboard feature, the PWA setup. Extraordinarily capable when given precise, surgical prompts. The key lesson: tell it exactly what to change and explicitly tell it what not to touch.</p>
-      </div>
-      <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
-        <strong class="text-emerald-400 block text-lg mb-2">Gemini — the cameo</strong>
-        <p class="text-slate-400 text-sm">Made an appearance when Claude Code kept breaking mobile formatting. Sometimes a second opinion from a different model is the fastest path forward. Gemini's approach of making extremely targeted, surgical CSS changes without touching any logic was the pattern that finally worked consistently.</p>
-      </div>
-    </div>
-
-    <h2 class="text-2xl font-bold text-white mb-6">What got built</h2>
-    <p class="mb-6">In roughly two weeks, starting from nothing:</p>
-
-    <p class="mb-4">A full debt dashboard supporting eight loan types including interest-only loans, revolving credit, and hire purchase with promo periods. Three repayment strategies — avalanche, snowball, cashflow — with an overpayment simulator that shows how much time and money you save by paying a little extra each fortnight. A debt-free date that updates when you activate a plan.</p>
-
-    <p class="mb-4">An email alert system with four automated functions: refix date alerts at 90 and 30 days out, minimum payment warnings for credit cards going backwards, a quarterly portfolio digest, and a 30-day plan follow-up. All running on pg_cron, all deduplicated so users never get the same email twice.</p>
-
-    <p class="mb-4">A shared read-only dashboard so you can send a link to your partner or financial adviser without them needing an account.</p>
-
-    <p class="mb-4">A PWA so it installs on your homescreen like a native app. Owen on your homescreen.</p>
-
-    <p class="mb-8">An SEO content hub with a credit card payoff calculator, a guide to debt repayment strategies for New Zealanders, and a full FAQ with structured data markup. A Supabase security audit confirming Row Level Security on every table. A GitHub Actions workflow that deploys Edge Functions automatically on every push to main.</p>
-
-    <h2 class="text-2xl font-bold text-white mb-6">What I learned</h2>
-
-    <div class="space-y-6 mb-10">
-      <div class="bg-slate-800/30 p-5 rounded-xl border border-slate-700">
-        <strong class="text-white block mb-2">Prompting is a skill.</strong>
-        <p class="text-slate-400 text-sm">The quality of what AI produces is directly proportional to the quality of what you ask for. Vague briefs produce generic output. Specific, contextual, well-structured prompts produce things that actually work. I got significantly better at this over the two weeks.</p>
-      </div>
-      <div class="bg-slate-800/30 p-5 rounded-xl border border-slate-700">
-        <strong class="text-white block mb-2">AI doesn't replace judgment — it amplifies it.</strong>
-        <p class="text-slate-400 text-sm">Every significant product decision was still mine. Should revolving credit be treated like a credit card in the simulation? Is this the right data model for milestones? AI gave me options and analysis. I made the calls.</p>
-      </div>
-      <div class="bg-slate-800/30 p-5 rounded-xl border border-slate-700">
-        <strong class="text-white block mb-2">Eject from lock-in early.</strong>
-        <p class="text-slate-400 text-sm">Lovable is great for prototyping. It is not great for owning your own infrastructure. The moment I hit the Lovable Cloud wall I should have ejected immediately. Instead I spent two hours trying to work around it. Lesson learned.</p>
-      </div>
-      <div class="bg-slate-800/30 p-5 rounded-xl border border-slate-700">
-        <strong class="text-white block mb-2">Mobile is harder than it looks.</strong>
-        <p class="text-slate-400 text-sm">I had to explicitly fight for every mobile optimisation. AI tools default to building for desktop. The pattern that finally worked: extremely targeted, surgical CSS changes with explicit instructions not to touch any logic.</p>
-      </div>
-      <div class="bg-slate-800/30 p-5 rounded-xl border border-slate-700">
-        <strong class="text-white block mb-2">The owl matters.</strong>
-        <p class="text-slate-400 text-sm">Owen is a hand-drawn sketch I did in about ten minutes. He's not perfect — one eye is slightly bigger than the other. But he's mine, and he gives Owly a warmth and character that no AI-generated mascot could replicate. The thing that makes a product feel human is usually something a human actually made.</p>
-      </div>
-    </div>
-
-    <h2 class="text-2xl font-bold text-white mb-6">What's next</h2>
-    <p class="mb-6">
-      Owly is in friends-and-family launch now. The next sprint will add a lump sum payment simulator, interest-only support for business loans, payment-free periods for hire purchase, and a break fee calculator for people considering breaking a fixed mortgage early.
-    </p>
-    <p class="mb-8">
-      The longer-term vision is a lead generation platform for mortgage brokers and financial advisers — the free consumer tool funds itself through referrals when users are ready to take action. I also wrote a companion piece to this one — <a href="/articles/why-a-vcfo-built-a-debt-dashboard" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">the vCFO angle on why this tool needed to exist</a> — if you're more interested in the problem than the build.
-    </p>
-
-    <div class="bg-slate-800 p-6 rounded-xl border-l-4 border-emerald-500 my-8">
-      <h4 class="text-white font-bold mb-2">Try Owly</h4>
-      <p class="text-slate-400 mb-4">Free. No bank login required. Owen will be waiting.</p>
-      <a href="https://owly.co.nz" target="_blank" class="text-emerald-400 hover:text-white font-medium transition-colors">Visit owly.co.nz →</a>
-    </div>
-
-    <p class="text-sm text-slate-500 italic">
-      I'm transparent about my use of AI in my work. This post was drafted with Claude based on notes from the actual build process.
-    </p>
-  `
-  },
-
-  // --- ARTICLE 7: WHY A VCFO BUILT OWLY ---
-  {
-    slug: "why-a-vcfo-built-a-debt-dashboard",
-    title: "Why a vCFO built a debt dashboard in his evenings",
-    seoTitle: "Why a vCFO Built Owly: A NZ Debt Dashboard | Sheridan Jamieson",
-    description: "I spend my days looking at business finances. Here's why I couldn't find a single tool to help New Zealanders manage their personal debt — so I built one.",
-    publishDate: "2026-04-14",
+    slug: "why-its-worth-knowing-what-you-owe",
+    title: "Why it's worth knowing exactly what you owe",
+    seoTitle: "Why It's Worth Knowing Exactly What You Owe | Sheridan Jamieson",
+    description: "Your debt costs you something every day, and it's hard to see when it's spread across lenders. Here's why one clear picture helps, and a free tool I built for it.",
+    publishDate: "2026-12-18",
     category: "Finance",
     content: `
-    <p class="text-xl text-slate-300 leading-relaxed mb-8">
-      I spend my days looking at numbers. Cash flow models, loan covenants, interest coverage ratios. As a virtual CFO working with New Zealand businesses, debt is something I understand at a structural level that most people never need to.
-    </p>
+      <p class="mb-6">Kia ora,</p>
+      <p class="text-xl text-slate-300 leading-relaxed mb-8">Could you say what your debt costs you each day? For a lot of people it's hard to work out. The mortgage sits with one bank, the car loan with another, and the credit card balance moves every month. Nobody shows you the whole picture.</p>
+      <p class="mb-8">Here's why it's worth working out.</p>
+      <hr class="border-slate-800 my-8" />
 
-    <p class="mb-8">
-      Which made it all the more frustrating when I went looking for a simple tool to help people in my network get on top of their personal borrowing — and couldn't find one that handled how New Zealanders actually borrow.
-    </p>
+      <h2 class="text-2xl font-bold text-white mb-6">Interest is a daily cost</h2>
+      <p class="mb-8">Interest is easy to ignore when it's a yearly rate. As a daily figure it's harder to look past. A $500,000 mortgage at 5% costs about $68 a day in interest. A $5,000 credit card balance at 20.95% costs nearly $3 a day, weekends included.</p>
+      <h2 class="text-2xl font-bold text-white mb-6">Small extra payments add up</h2>
+      <p class="mb-6">On that $5,000 card, paying $150 a month takes over four years to clear it and costs about $2,560 in interest. Paying $300 a month clears it in 20 months and costs about $960. That's about $1,600 less interest for $150 a month more.</p>
+      <p class="mb-8">The order you pay things off matters too. Paying the highest rate first saves the most interest. Paying the smallest balance first gets a loan gone sooner, which keeps some people going. Either beats spreading extra payments thinly across everything.</p>
+      <h2 class="text-2xl font-bold text-white mb-6">Dates catch people out</h2>
+      <p class="mb-8">A lot of debt changes on a date. When a fixed mortgage rate ends and you don't choose a new one, most banks move you onto their floating rate. Interest-free hire purchase deals often finish with a high rate on whatever's left. A date you didn't see coming can cost more than a small difference in rates.</p>
+      <h2 class="text-2xl font-bold text-white mb-6">Debt makes more sense next to what you own</h2>
+      <p class="mb-8">Owing $400,000 means something different when there's a house, KiwiSaver and savings behind it. Seeing your debt next to what you own shows whether you're moving forward overall, not just paying things down.</p>
+      <h2 class="text-2xl font-bold text-white mb-6">Getting it all in one place</h2>
+      <p class="mb-6">You can do all of this in a spreadsheet. I wanted something simpler for myself, so I built Owly. The idea came from Quashed, which puts all your insurance in one place, and I wanted the same for loans.</p>
+      <p class="mb-6"><a href="https://owly.co.nz" target="_blank" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">Owly</a> is free and doesn't connect to your bank. You type in your loans, investments and assets, and it shows what your debt costs each day, when each loan will be paid off, and what extra repayments would change. It also warns you before a fixed rate ends. About half of the people using it have a mortgage, and Kiwis are tracking tens of millions of dollars in it.</p>
+      <p class="mb-6">Owly is mine, so I'm biased. It also isn't financial advice: if you'd like someone to look at your situation properly, talk to a licensed financial adviser.</p>
+      <p class="mb-8">Whatever you use, the first step is the same: write down everything you owe in one place. If you try Owly, I'd love to hear what's missing.</p>
+      <p class="mb-6">Ngā mihi,<br />Sheridan</p>
+    `
+  },
 
-    <hr class="border-slate-800 my-8" />
+  // --- ARTICLE 6: BUILDING OWLY WITH AI (rewritten Dec 2026, same address) ---
+  {
+    slug: "building-launching-owly-nz-debt-dashboard",
+    title: "What building Owly with AI has actually been like",
+    seoTitle: "Building Owly With AI: What Worked and What Broke | Sheridan Jamieson",
+    description: "I've spent 2026 building Owly with AI doing the coding. Here's how I work with it, what broke along the way, and what's still my call.",
+    publishDate: "2026-12-18",
+    category: "Software",
+    content: `
+      <p class="mb-6">Kia ora,</p>
+      <p class="text-xl text-slate-300 leading-relaxed mb-8">I launched Owly to friends and family in April. I've worked on it all year since, and it's grown from a debt tracker into a free dashboard for debt, investments and net worth. AI writes nearly all of the code. I'm a finance person, not a developer, so this is what that's actually been like.</p>
+      <hr class="border-slate-800 my-8" />
 
-    <h2 class="text-2xl font-bold text-white mb-6">The problem with what exists</h2>
-    <p class="mb-6">
-      The banks have calculators. They show you your repayments. They don't help you pay off faster — because helping you pay off faster isn't particularly good for the bank's revenue.
-    </p>
-    <p class="mb-6">
-      Sorted.org.nz has excellent educational content, but no portfolio view. You can't plug in all your loans and see the full picture in one place.
-    </p>
-    <p class="mb-6">
-      The closest international equivalents — Unbury.me, Undebt.it, and Debt Payoff Planner — are solid tools built for US borrowers. They handle snowball and avalanche strategies well. None of them know what a refix date is. None of them understand that New Zealand student loans are interest-free for NZ-based borrowers. None of them have hire purchase promo periods or revolving credit as a loan type. They're built for a different market, with different products, different defaults, and different norms.
-    </p>
-    <p class="mb-8">
-      None of the tools I found had a simple toggle between Debt Avalanche and Debt Snowball strategies. None surfaced refix date alerts. None handled hire purchase promo rates or interest-only periods in a way that made sense for how Kiwis actually borrow.
-    </p>
-
-    <p class="mb-8">So I built one.</p>
-
-    <h2 class="text-2xl font-bold text-white mb-6">The catalyst</h2>
-    <p class="mb-6">
-      New Zealand's cost of living has been difficult. Interest rates have bitten hard. I kept seeing people — smart, financially engaged people — carrying debt they didn't fully understand, at rates they hadn't reviewed, with no clear strategy for paying it off faster.
-    </p>
-    <p class="mb-6">
-      As a vCFO, I've always believed visibility is the first step to control. You can't manage what you can't see. Most New Zealanders have never seen all their debt in one place, let alone a clear figure for what it costs them every single day.
-    </p>
-    <p class="mb-6">
-      That daily interest cost figure tends to land differently than an annual number buried in a statement. Seeing "$58 a day in interest" on your screen changes how you think about the problem.
-    </p>
-    <p class="mb-8">
-      If you're more interested in how Owly was actually built than why, I wrote the <a href="/articles/building-launching-owly-nz-debt-dashboard" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">full technical build story</a> separately — including the messy bits.
-    </p>
-
-    <h2 class="text-2xl font-bold text-white mb-6">What Owly actually does</h2>
-    <p class="mb-6">
-      Owly is a free debt dashboard for New Zealanders. You add your loans manually — no bank login, no open banking, no sharing credentials with anyone. Your data stays between you and the bird.
-    </p>
-    <p class="mb-6">
-      Once your loans are in, Owly shows you your full debt picture in one place — mortgage, credit cards, car loans, hire purchase, student loans, revolving credit, business loans. Total debt, daily interest cost, weighted average rate, monthly repayments.
-    </p>
-    <p class="mb-6">
-      Three repayment strategies — Avalanche (highest rate first, saves the most money), Snowball (smallest balance first, builds momentum), Cashflow (highest repayment burden first, frees up cash). An overpayment simulator shows you exactly how much time and interest you save by paying a little extra each fortnight.
-    </p>
-    <p class="mb-6">
-      A debt-free date that updates when you commit to a plan. Automated alerts when your fixed rate is coming up for refix. Warnings when a credit card's minimum payment isn't covering the monthly interest. A shared read-only dashboard so your partner or financial adviser can see the full picture without needing an account.
-    </p>
-    <p class="mb-8">
-      And Owen. A hand-drawn owl I sketched myself who lives on every page of the app and keeps a close eye on your debt so you don't have to. The whole thing was built using the <a href="/articles/building-ai-apps-gemini-vercel" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">AI-first build method</a> I've been refining across several projects.
-    </p>
-
-    <h2 class="text-2xl font-bold text-white mb-6">The vCFO angle</h2>
-    <p class="mb-6">
-      People sometimes ask why a business finance person built a personal debt tool.
-    </p>
-    <p class="mb-6">
-      The principles are identical. In business, the first thing I do with any new client is get a complete picture of their debt structure — what they owe, to whom, at what rate, and when it matures. Most businesses don't have this clearly documented. Neither do most households.
-    </p>
-    <p class="mb-6">
-      The strategy follows from the visibility. Once you can see everything, the right moves become clearer. Pay the expensive debt first. Get ahead of refix dates before the bank puts you on a default rate. Don't let minimum payments quietly extend your timeline by a decade.
-    </p>
-    <p class="mb-8">
-      These aren't complex insights. They're just not visible in the tools most people have access to. Owly is an attempt to fix that.
-    </p>
-
-    <div class="bg-slate-800 p-6 rounded-xl border-l-4 border-emerald-500 my-8">
-      <h4 class="text-white font-bold mb-2">Try Owly</h4>
-      <p class="text-slate-400 mb-4">Free. No bank login required. Takes about five minutes to set up.</p>
-      <a href="https://owly.co.nz" target="_blank" class="text-emerald-400 hover:text-white font-medium transition-colors">Visit owly.co.nz →</a>
-    </div>
-
-    <p class="text-sm text-slate-500 italic">
-      Sheridan Jamieson is a vCFO at Nurture and the founder of Owly. He is transparent about his use of AI in his work and writing.
-    </p>
-  `
+      <h2 class="text-2xl font-bold text-white mb-6">How it started</h2>
+      <p class="mb-6">The idea came from Quashed, which puts all your insurance in one place. I wanted the same for my loans, and I couldn't find anything that did it the way I wanted.</p>
+      <p class="mb-8">I started in Lovable because it gets something on screen fast. It also locks you in once you use its own cloud, so I moved Owly to my own database on Supabase and hosting on Vercel early on. Since then Claude Code has done the building.</p>
+      <h2 class="text-2xl font-bold text-white mb-6">How I work with it</h2>
+      <p class="mb-6">I use Claude to think things through and plan, and Claude Code to make the changes. Before it builds anything, it shows me a plan and waits for my OK. I keep each change small and specific, and I tell it what not to touch as well as what to change.</p>
+      <p class="mb-8">Everything goes to a preview site first, and it has to build without errors before it goes live. When a change needs the database updated, I have it remind me, because I run those myself.</p>
+      <h2 class="text-2xl font-bold text-white mb-6">What broke</h2>
+      <p class="mb-6">Plenty, and usually in ways I didn't expect.</p>
+      <p class="mb-6">Mobile layouts were the first fight. AI tools build for a desktop screen by default, and I had to ask for every mobile fix on purpose.</p>
+      <p class="mb-6">In August I lost time to a build error that made no sense. The copy of the code I was working on was older than a change I'd merged that morning. Now I check it's up to date before starting anything.</p>
+      <p class="mb-8">Later I found database changes that were recorded as done but had never actually run. Fixing that meant checking each one against the real database. The lesson I took: a record saying something happened isn't proof that it did.</p>
+      <h2 class="text-2xl font-bold text-white mb-6">What's still my call</h2>
+      <p class="mb-6">AI has brought my vision to life by doing the coding and helping with research and analysis. But the decisions have been mine: what Owly is for, who it's for, and what it leaves out. Keeping it manual entry, with no bank login, was a deliberate choice.</p>
+      <p class="mb-6">Real users have been the other big input. I've had a lot of great feedback, from struggles finding their way around to feature requests, and a fair bit of what's changed this year came from that.</p>
+      <p class="mb-8">Owen, the owl, started as a sketch of mine. The versions you see in Owly now were made with an AI image tool.</p>
+      <p class="mb-6">If you're thinking about building something with AI, I'm happy to chat. And if you want to see where Owly has got to, I've written about <a href="/articles/why-its-worth-knowing-what-you-owe" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">why it's worth knowing exactly what you owe</a>.</p>
+      <p class="mb-6">Ngā mihi,<br />Sheridan</p>
+    `
   },
   // --- ARTICLE 8: THE CASE FOR RUNNING ---
   {
@@ -636,7 +497,7 @@ export const articles: Article[] = [
 
       <hr class="border-slate-800 my-8" />
 
-      <p class="mb-8">I work with <a href="/articles/why-a-vcfo-built-a-debt-dashboard" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">budgets for a living</a>, so this one caught my attention. On a recent episode of For the Kudos, the host was talking about road closures after the Adelaide Marathon. His view was that running events are one of the most effective public health tools a city has, and that they scale.</p>
+      <p class="mb-8">I work with <a href="/articles/why-its-worth-knowing-what-you-owe" class="text-emerald-400 hover:text-white underline decoration-slate-600 underline-offset-4">budgets for a living</a>, so this one caught my attention. On a recent episode of For the Kudos, the host was talking about road closures after the Adelaide Marathon. His view was that running events are one of the most effective public health tools a city has, and that they scale.</p>
 
       <h2 class="text-2xl font-bold text-white mb-6">The numbers are out there</h2>
 
