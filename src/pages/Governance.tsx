@@ -107,7 +107,7 @@ const Governance = () => {
               href="https://www.linkedin.com/in/sheridanjamieson"
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 self-start md:self-auto inline-flex items-center h-[44px] px-5 rounded-md font-semibold shadow-[inset_0_0_0_1.5px_#172626] hover:bg-white transition-colors"
+              className="shrink-0 self-start md:self-auto inline-flex items-center h-[44px] px-5 rounded-md font-semibold shadow-[inset_0_0_0_1.5px_rgb(var(--c-ink))] hover:bg-raised transition-colors"
             >
               Message me on LinkedIn
             </a>

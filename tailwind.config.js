@@ -1,3 +1,7 @@
+// Colour from a CSS variable holding space-separated RGB channels,
+// so Tailwind opacity modifiers like border-ink/10 still work.
+const c = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -7,16 +11,22 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Every colour is a CSS variable (see src/index.css) so the site can
+        // switch to a dark palette when the reader's device is in dark mode.
         // Neutrals
-        ink: { DEFAULT: "#172626", soft: "#4b5c5c", faint: "#7a8a88" },
-        rule: "#dfe4e2",
-        band: "#f3f5f4",
+        paper: c("paper"),   // page background
+        raised: c("raised"), // small surfaces that sit above the page (pills, select)
+        ink: { DEFAULT: c("ink"), soft: c("ink-soft"), faint: c("ink-faint") },
+        rule: { DEFAULT: c("rule"), strong: c("rule-strong") },
+        band: c("band"),
+        footer: c("footer"),
+        "on-accent": c("on-accent"), // text on a solid theme colour button
         // Theme colours: one per part of Sheridan's world. `DEFAULT` is the
         // strong tone for text and marks, `tint` is the soft fill behind it.
-        money: { DEFAULT: "#0c5e64", tint: "#e3f0ef" },               // Owly, households
-        run: { DEFAULT: "#4f6b00", tint: "#eef8c8", mark: "#c3e23a" }, // Run With Run Club
-        biz: { DEFAULT: "#b8204f", tint: "#fbe6ec" },                 // Nurture, business
-        impact: { DEFAULT: "#2d6a3e", tint: "#e4f1e7" },              // charity, conservation
+        money: { DEFAULT: c("money"), tint: c("money-tint"), hover: c("money-hover") }, // Owly, households
+        run: { DEFAULT: c("run"), tint: c("run-tint"), mark: c("run-mark") },          // Run With Run Club
+        biz: { DEFAULT: c("biz"), tint: c("biz-tint") },                               // Nurture, business
+        impact: { DEFAULT: c("impact"), tint: c("impact-tint") },                      // charity, conservation
       },
       fontFamily: {
         serif: ['"Source Serif 4"', "Georgia", "serif"],

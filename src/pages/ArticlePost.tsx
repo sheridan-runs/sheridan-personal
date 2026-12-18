@@ -10,11 +10,11 @@ const FALLBACK_OG_IMAGE = "https://www.sheridanjamieson.com/social-preview.jpg";
 
 // Accent used for links and highlights inside the article body
 const accent: Record<string, string> = {
-  money: "#0c5e64",
-  run: "#4f6b00",
-  biz: "#b8204f",
-  impact: "#2d6a3e",
-  neutral: "#0c5e64",
+  money: "rgb(var(--c-money))",
+  run: "rgb(var(--c-run))",
+  biz: "rgb(var(--c-biz))",
+  impact: "rgb(var(--c-impact))",
+  neutral: "rgb(var(--c-money))",
 };
 
 const formatDate = (dateString: string) =>
@@ -85,7 +85,7 @@ const ArticlePost = () => {
               {prevArticle ? (
                 <Link to={`/articles/${prevArticle.slug}`} className="group grid gap-1.5">
                   <span className="text-sm text-ink-soft">Previous</span>
-                  <span className="font-medium underline decoration-[#b9c4c2] group-hover:decoration-ink underline-offset-4">
+                  <span className="font-medium underline decoration-rule-strong group-hover:decoration-ink underline-offset-4">
                     {prevArticle.title}
                   </span>
                 </Link>
@@ -93,7 +93,7 @@ const ArticlePost = () => {
               {nextArticle && (
                 <Link to={`/articles/${nextArticle.slug}`} className="group grid gap-1.5 sm:text-right">
                   <span className="text-sm text-ink-soft">Next</span>
-                  <span className="font-medium underline decoration-[#b9c4c2] group-hover:decoration-ink underline-offset-4">
+                  <span className="font-medium underline decoration-rule-strong group-hover:decoration-ink underline-offset-4">
                     {nextArticle.title}
                   </span>
                 </Link>

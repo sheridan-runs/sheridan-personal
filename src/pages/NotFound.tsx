@@ -22,10 +22,10 @@ const NotFound = () => {
               That page doesn't exist or has moved. Try the homepage or my writing instead.
             </p>
             <div className="flex flex-wrap gap-2.5 mt-7">
-              <Link to="/" className="bg-money text-white font-semibold px-5 py-3 rounded-md hover:bg-[#09494e] transition-colors">
+              <Link to="/" className="bg-money text-on-accent font-semibold px-5 py-3 rounded-md hover:bg-money-hover transition-colors">
                 Go to the homepage
               </Link>
-              <Link to="/articles" className="font-semibold px-5 py-3 rounded-md shadow-[inset_0_0_0_1.5px_#172626] hover:bg-band transition-colors">
+              <Link to="/articles" className="font-semibold px-5 py-3 rounded-md shadow-[inset_0_0_0_1.5px_rgb(var(--c-ink))] hover:bg-band transition-colors">
                 Read my writing
               </Link>
             </div>

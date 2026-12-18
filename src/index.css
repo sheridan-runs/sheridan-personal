@@ -2,13 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------
+   Colour palette
+   Values are RGB channels so Tailwind can add opacity. The dark set
+   switches on when the reader's device is in dark mode. Theme colours
+   get lighter in dark mode so they stay readable as text, and tints
+   become deep fills of the same hue.
+---------------------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+
+  --c-paper: 255 255 255;
+  --c-raised: 255 255 255;
+  --c-ink: 23 38 38;
+  --c-ink-soft: 75 92 92;
+  --c-ink-faint: 122 138 136;
+  --c-rule: 223 228 226;
+  --c-rule-strong: 185 196 194;
+  --c-band: 243 245 244;
+  --c-footer: 23 38 38;
+  --c-on-accent: 255 255 255;
+
+  --c-money: 12 94 100;
+  --c-money-tint: 227 240 239;
+  --c-money-hover: 9 73 78;
+  --c-run: 79 107 0;
+  --c-run-tint: 238 248 200;
+  --c-run-mark: 195 226 58;
+  --c-biz: 184 32 79;
+  --c-biz-tint: 251 230 236;
+  --c-impact: 45 106 62;
+  --c-impact-tint: 228 241 231;
+
+  /* Article body text */
+  --c-body: 43 59 59;
+  --c-body-muted: 107 123 121;
+  --c-band-hover: 233 238 236;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-paper: 16 24 24;
+    --c-raised: 38 52 52;
+    --c-ink: 232 239 237;
+    --c-ink-soft: 169 185 182;
+    --c-ink-faint: 128 145 142;
+    --c-rule: 44 58 58;
+    --c-rule-strong: 77 95 93;
+    --c-band: 25 36 36;
+    --c-footer: 9 15 15;
+    --c-on-accent: 16 24 24;
+
+    --c-money: 110 199 204;
+    --c-money-tint: 18 48 50;
+    --c-money-hover: 145 216 220;
+    --c-run: 190 222 70;
+    --c-run-tint: 36 45 12;
+    --c-run-mark: 195 226 58;
+    --c-biz: 240 128 160;
+    --c-biz-tint: 58 24 36;
+    --c-impact: 122 199 143;
+    --c-impact-tint: 20 46 28;
+
+    --c-body: 208 219 217;
+    --c-body-muted: 150 166 163;
+    --c-band-hover: 34 48 48;
+  }
+}
+
 body {
-  @apply bg-white text-ink font-sans antialiased;
+  @apply bg-paper text-ink font-sans antialiased;
 }
 
 /* Visible keyboard focus everywhere */
 :focus-visible {
-  outline: 3px solid #172626;
+  outline: 3px solid rgb(var(--c-ink));
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -17,10 +85,10 @@ body {
    Article bodies
    Article HTML in src/data/articles.ts was written for the old dark
    theme, using Tailwind colour classes directly. Rather than rewrite
-   every article, these rules remap those classes to the light palette
+   every article, these rules remap those classes to the site palette
    inside .article-body only. --accent is set per article theme.
 ---------------------------------------------------------------- */
-.article-body { --accent: #0c5e64; font-size: 18px; line-height: 1.7; color: #2b3b3b; }
+.article-body { --accent: rgb(var(--c-money)); font-size: 18px; line-height: 1.7; color: rgb(var(--c-body)); }
 .article-body h2, .article-body h3 { font-family: "Source Serif 4", Georgia, serif; letter-spacing: -0.01em; line-height: 1.25; }
 .article-body a { text-decoration: underline; text-underline-offset: 3px; }
 .article-body ul:not([class*="list-"]) { list-style: disc; padding-left: 1.25em; }
@@ -28,10 +96,10 @@ body {
 
 .article-body .text-white,
 .article-body .text-slate-200,
-.article-body .hover\:text-white:hover { color: #172626; }
-.article-body .text-slate-300 { color: #2b3b3b; }
-.article-body .text-slate-400 { color: #4b5c5c; }
-.article-body .text-slate-500 { color: #6b7b79; }
+.article-body .hover\:text-white:hover { color: rgb(var(--c-ink)); }
+.article-body .text-slate-300 { color: rgb(var(--c-body)); }
+.article-body .text-slate-400 { color: rgb(var(--c-ink-soft)); }
+.article-body .text-slate-500 { color: rgb(var(--c-body-muted)); }
 .article-body .text-emerald-400,
 .article-body .text-emerald-500,
 .article-body .hover\:text-emerald-400:hover { color: var(--accent); }
@@ -39,14 +107,14 @@ body {
 .article-body .marker\:text-emerald-500::marker { color: var(--accent); }
 .article-body .border-emerald-500 { border-color: var(--accent); }
 .article-body .border-slate-700,
-.article-body .border-slate-800 { border-color: #dfe4e2; }
-.article-body .decoration-slate-600 { text-decoration-color: #b9c4c2; }
+.article-body .border-slate-800 { border-color: rgb(var(--c-rule)); }
+.article-body .decoration-slate-600 { text-decoration-color: rgb(var(--c-rule-strong)); }
 .article-body .bg-slate-800,
 .article-body .bg-slate-800\/50,
 .article-body .bg-slate-800\/30,
 .article-body .bg-slate-900\/50,
-.article-body .bg-slate-900\/80 { background-color: #f3f5f4; }
-.article-body .hover\:bg-slate-800:hover { background-color: #e9eeec; }
+.article-body .bg-slate-900\/80 { background-color: rgb(var(--c-band)); }
+.article-body .hover\:bg-slate-800:hover { background-color: rgb(var(--c-band-hover)); }
 .article-body .shadow-emerald-900\/20 { box-shadow: none; }
 
 /* Buttons and dark blocks inside articles keep their own colours:
@@ -55,5 +123,5 @@ body {
 .article-body .bg-black .text-white { color: #ffffff; }
 .article-body .bg-black.hover\:bg-slate-800:hover { background-color: #2a3a3a; }
 .article-body a.bg-black { text-decoration: none; }
-/* Bright lime text was written for a dark page; use the readable running tone instead */
-.article-body .text-\[\#D4FF00\] { color: #4f6b00; }
+/* Bright lime text was written for a dark page; use the running tone, which is readable in light and dark */
+.article-body .text-\[\#D4FF00\] { color: rgb(var(--c-run)); }

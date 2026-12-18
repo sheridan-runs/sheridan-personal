@@ -31,7 +31,7 @@ const linkClass = 'text-[#dfe8e6] hover:underline underline-offset-[3px]';
 
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-ink text-[#dfe8e6] px-4 sm:px-6 pt-12 md:pt-16 pb-7">
+    <footer id="contact" className="bg-footer text-[#dfe8e6] px-4 sm:px-6 pt-12 md:pt-16 pb-7">
       <div className="max-w-[1120px] mx-auto">
         <div className="grid grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-x-4 sm:gap-x-5 lg:gap-x-8 gap-y-8">
           {/* Brand block: full row below desktop */}

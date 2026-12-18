@@ -99,7 +99,7 @@ function ToolList({ title, tools }: { title: string; tools: Tool[] }) {
               <span className={`w-2.5 h-2.5 rounded-[2px] mt-[9px] ${themeMark[t.theme]}`} aria-hidden="true" />
               <span className="min-w-0 grid gap-1">
                 <span className="text-lg">
-                  <span className="font-serif font-semibold text-[clamp(20px,2.2vw,24px)] underline decoration-[#b9c4c2] group-hover:decoration-ink underline-offset-4">{t.name}</span>
+                  <span className="font-serif font-semibold text-[clamp(20px,2.2vw,24px)] underline decoration-rule-strong group-hover:decoration-ink underline-offset-4">{t.name}</span>
                   <span className="text-ink-soft text-[15px]"> · {t.kind}</span>
                 </span>
                 <span className="text-[15px] text-ink-soft max-w-[52em]">{t.text}</span>

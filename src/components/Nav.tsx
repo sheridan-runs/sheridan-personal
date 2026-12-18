@@ -8,7 +8,7 @@ const links = [
 ];
 
 const outlined =
-  'inline-flex items-center h-[38px] px-3.5 rounded-md text-[15px] font-medium whitespace-nowrap shadow-[inset_0_0_0_1.5px_#172626] hover:bg-band transition-colors';
+  'inline-flex items-center h-[38px] px-3.5 rounded-md text-[15px] font-medium whitespace-nowrap shadow-[inset_0_0_0_1.5px_rgb(var(--c-ink))] hover:bg-band transition-colors';
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -16,7 +16,7 @@ export default function Nav() {
   return (
     <nav
       aria-label="Main"
-      className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-rule px-4 sm:px-6"
+      className="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-rule px-4 sm:px-6"
     >
       <div className="max-w-[1120px] mx-auto h-16 flex items-center justify-between gap-4">
         <Link to="/" className="font-serif font-semibold text-xl tracking-tight whitespace-nowrap">

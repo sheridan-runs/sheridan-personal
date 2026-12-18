@@ -140,7 +140,7 @@ export default function Home() {
                     type="button"
                     aria-pressed={!running}
                     onClick={() => setRunning(false)}
-                    className={`px-3 py-1 rounded-full transition-colors ${!running ? 'bg-white shadow-sm text-ink' : 'text-ink-soft hover:text-ink'}`}
+                    className={`px-3 py-1 rounded-full transition-colors ${!running ? 'bg-raised shadow-sm text-ink' : 'text-ink-soft hover:text-ink'}`}
                   >
                     At work
                   </button>
@@ -148,7 +148,7 @@ export default function Home() {
                     type="button"
                     aria-pressed={running}
                     onClick={() => setRunning(true)}
-                    className={`px-3 py-1 rounded-full transition-colors ${running ? 'bg-white shadow-sm text-ink' : 'text-ink-soft hover:text-ink'}`}
+                    className={`px-3 py-1 rounded-full transition-colors ${running ? 'bg-raised shadow-sm text-ink' : 'text-ink-soft hover:text-ink'}`}
                   >
                     On race day
                   </button>
@@ -160,10 +160,10 @@ export default function Home() {
               I help people and organisations get their numbers straight, then make good decisions with them. Usually that means money. Sometimes it means marathon training.
             </p>
             <div className="flex gap-2.5 mt-6 self-start">
-              <a href="https://owly.co.nz" className="bg-money text-white font-semibold px-4 sm:px-5 py-3 rounded-md whitespace-nowrap hover:bg-[#09494e] transition-colors">
+              <a href="https://owly.co.nz" className="bg-money text-on-accent font-semibold px-4 sm:px-5 py-3 rounded-md whitespace-nowrap hover:bg-money-hover transition-colors">
                 Try Owly free
               </a>
-              <a href="#work" className="font-semibold px-4 sm:px-5 py-3 rounded-md whitespace-nowrap shadow-[inset_0_0_0_1.5px_#172626] hover:bg-band transition-colors">
+              <a href="#work" className="font-semibold px-4 sm:px-5 py-3 rounded-md whitespace-nowrap shadow-[inset_0_0_0_1.5px_rgb(var(--c-ink))] hover:bg-band transition-colors">
                 Work with me
               </a>
             </div>
@@ -188,7 +188,7 @@ export default function Home() {
                     aria-pressed={on}
                     onClick={() => setFocus(on ? null : w.key)}
                     className={`inline-flex items-center gap-2 h-9 px-3 sm:px-3.5 rounded-full text-[15px] font-medium transition-colors ${
-                      on ? `${w.pillOn} shadow-[inset_0_0_0_1.5px_currentColor]` : 'shadow-[inset_0_0_0_1.5px_#dfe4e2] hover:shadow-[inset_0_0_0_1.5px_#172626]'
+                      on ? `${w.pillOn} shadow-[inset_0_0_0_1.5px_currentColor]` : 'shadow-[inset_0_0_0_1.5px_rgb(var(--c-rule))] hover:shadow-[inset_0_0_0_1.5px_rgb(var(--c-ink))]'
                     }`}
                   >
                     <span className={`w-2.5 h-2.5 rounded-[2px] ${w.mark}`} aria-hidden="true" />
@@ -220,7 +220,7 @@ export default function Home() {
                           alt=""
                           width={96}
                           height={137}
-                          className="absolute right-3 -bottom-6 w-[72px] md:w-[76px] h-auto opacity-90 origin-bottom transition-transform duration-300 group-hover:-rotate-3 group-hover:-translate-y-1 motion-reduce:transition-none"
+                          className="absolute right-3 -bottom-6 w-[72px] md:w-[76px] h-auto opacity-90 dark:invert origin-bottom transition-transform duration-300 group-hover:-rotate-3 group-hover:-translate-y-1 motion-reduce:transition-none"
                         />
                       </span>
                     )}
@@ -273,7 +273,7 @@ export default function Home() {
                   <li key={a.slug} className="border-b border-rule">
                     <Link to={`/articles/${a.slug}`} className={`${rowGrid} group`}>
                       <span className={`${marker} ${themeMark[articleTheme(a)]}`} aria-hidden="true" />
-                      <span className="font-medium underline decoration-[#b9c4c2] group-hover:decoration-ink underline-offset-4">
+                      <span className="font-medium underline decoration-rule-strong group-hover:decoration-ink underline-offset-4">
                         {a.title}
                       </span>
                       <span className="text-sm text-ink-soft whitespace-nowrap">{monthYear(a.publishDate)}</span>
